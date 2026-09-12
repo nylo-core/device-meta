@@ -1,3 +1,9 @@
+## [3.0.5] - 2026-09-12
+
+### Changed
+* Upgraded `flutter_secure_storage` dependency to `^11.1.1` (Android now requires `minSdk` 24)
+* Adopted `vibe_check` lint rules via `package:vibe_check/nylo.yaml` and resolved analyzer findings in tests
+
 ## [3.0.4] - 2026-08-02
 
 ### Changed

@@ -15,7 +15,7 @@ Add the following to your `pubspec.yaml` file:
 
 ``` yaml
 dependencies:
-  device_meta: ^3.0.4
+  device_meta: ^3.0.5
 ```
 
 or with Dart:

@@ -5,8 +5,8 @@ void main() {
   group('DeviceMeta', () {
     group('Singleton', () {
       test('instance returns the same object', () {
-        final instance1 = DeviceMeta.instance;
-        final instance2 = DeviceMeta.instance;
+        final DeviceMeta instance1 = DeviceMeta.instance;
+        final DeviceMeta instance2 = DeviceMeta.instance;
 
         expect(identical(instance1, instance2), isTrue);
       });
@@ -14,7 +14,7 @@ void main() {
 
     group('fromJson', () {
       test('parses all device properties correctly', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         final jsonData = {
           'name': 'Test Device',
           'model': 'Model X',
@@ -41,7 +41,7 @@ void main() {
       });
 
       test('handles null values gracefully', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         final jsonData = <String, dynamic>{};
 
         deviceMeta.fromJson(jsonData);
@@ -58,8 +58,8 @@ void main() {
       });
 
       test('extracts custom metadata excluding reserved keys', () {
-        final deviceMeta = DeviceMeta.instance;
-        final jsonData = {
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
+        final Map<String, dynamic> jsonData = {
           'name': 'Test Device',
           'model': 'Model X',
           'brand': 'TestBrand',
@@ -96,7 +96,7 @@ void main() {
 
     group('toJson', () {
       test('serializes all device properties correctly', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({
           'name': 'Test Device',
           'model': 'Model X',
@@ -109,7 +109,7 @@ void main() {
           'country_code': 'GB',
         });
 
-        final json = deviceMeta.toJson();
+        final Map<String, dynamic> json = deviceMeta.toJson();
 
         expect(json['name'], equals('Test Device'));
         expect(json['model'], equals('Model X'));
@@ -123,7 +123,7 @@ void main() {
       });
 
       test('includes custom metadata in output', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({
           'name': 'Test Device',
           'model': 'Model X',
@@ -138,17 +138,17 @@ void main() {
           'user_id': 'user_12345',
         });
 
-        final json = deviceMeta.toJson();
+        final Map<String, dynamic> json = deviceMeta.toJson();
 
         expect(json['app_version'], equals('2.0.0'));
         expect(json['user_id'], equals('user_12345'));
       });
 
       test('handles null values in output', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson(<String, dynamic>{});
 
-        final json = deviceMeta.toJson();
+        final Map<String, dynamic> json = deviceMeta.toJson();
 
         expect(json.containsKey('name'), isTrue);
         expect(json.containsKey('model'), isTrue);
@@ -164,7 +164,7 @@ void main() {
 
     group('fromJson and toJson roundtrip', () {
       test('data survives serialization roundtrip', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         final originalData = {
           'name': 'Roundtrip Device',
           'model': 'RT-100',
@@ -179,7 +179,7 @@ void main() {
         };
 
         deviceMeta.fromJson(originalData);
-        final json = deviceMeta.toJson();
+        final Map<String, dynamic> json = deviceMeta.toJson();
 
         expect(json['name'], equals(originalData['name']));
         expect(json['model'], equals(originalData['model']));
@@ -196,7 +196,7 @@ void main() {
 
     group('getMetaData', () {
       test('returns value for existing key', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({
           'custom_string': 'hello',
           'custom_int': 42,
@@ -215,21 +215,21 @@ void main() {
       });
 
       test('returns null for non-existing key', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({'existing_key': 'value'});
 
         expect(deviceMeta.getMetaData<String>('non_existing_key'), isNull);
       });
 
       test('returns null when metaData is empty', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson(<String, dynamic>{});
 
         expect(deviceMeta.getMetaData<String>('any_key'), isNull);
       });
 
       test('does not return reserved keys via getMetaData', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({
           'name': 'Device Name',
           'model': 'Model',
@@ -257,7 +257,7 @@ void main() {
 
     group('Reserved keys', () {
       test('all reserved keys are properly filtered from metaData', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         final reservedKeys = [
           'name',
           'model',
@@ -288,7 +288,7 @@ void main() {
 
     group('metaData property', () {
       test('can be directly modified', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson(<String, dynamic>{});
 
         deviceMeta.metaData['new_key'] = 'new_value';
@@ -297,54 +297,54 @@ void main() {
       });
 
       test('direct modifications appear in toJson output', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson(<String, dynamic>{});
 
         deviceMeta.metaData['added_key'] = 'added_value';
 
-        final json = deviceMeta.toJson();
+        final Map<String, dynamic> json = deviceMeta.toJson();
         expect(json['added_key'], equals('added_value'));
       });
     });
 
     group('Platform type values', () {
       test('android platform type is parsed correctly', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({'platform_type': 'android'});
 
         expect(deviceMeta.platformType, equals('android'));
       });
 
       test('ios platform type is parsed correctly', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({'platform_type': 'ios'});
 
         expect(deviceMeta.platformType, equals('ios'));
       });
 
       test('web platform type is parsed correctly', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({'platform_type': 'web'});
 
         expect(deviceMeta.platformType, equals('web'));
       });
 
       test('macos platform type is parsed correctly', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({'platform_type': 'macos'});
 
         expect(deviceMeta.platformType, equals('macos'));
       });
 
       test('windows platform type is parsed correctly', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({'platform_type': 'windows'});
 
         expect(deviceMeta.platformType, equals('windows'));
       });
 
       test('linux platform type is parsed correctly', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({'platform_type': 'linux'});
 
         expect(deviceMeta.platformType, equals('linux'));
@@ -353,7 +353,7 @@ void main() {
 
     group('Edge cases', () {
       test('handles special characters in values', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({
           'name': 'Device™ with émojis 🎉',
           'model': 'Model "Special" <Edition>',
@@ -366,7 +366,7 @@ void main() {
       });
 
       test('handles empty string values', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({
           'name': '',
           'model': '',
@@ -379,8 +379,8 @@ void main() {
       });
 
       test('handles very long string values', () {
-        final deviceMeta = DeviceMeta.instance;
-        final longString = 'a' * 10000;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
+        final String longString = 'a' * 10000;
         deviceMeta.fromJson({
           'name': longString,
         });
@@ -390,7 +390,7 @@ void main() {
       });
 
       test('handles numeric string values', () {
-        final deviceMeta = DeviceMeta.instance;
+        final DeviceMeta deviceMeta = DeviceMeta.instance;
         deviceMeta.fromJson({
           'version': '123',
           'custom_number': 456,
