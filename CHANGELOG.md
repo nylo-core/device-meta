@@ -1,3 +1,9 @@
+## [3.0.6] - 2027-01-01
+
+### Changed
+
+* Updated the license year to 2027
+
 ## [3.0.5] - 2026-09-12
 
 ### Changed
