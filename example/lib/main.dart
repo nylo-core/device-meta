@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:device_meta/device_meta.dart';
 
 void main() async {
@@ -49,8 +49,10 @@ class _MyHomePageState extends State<MyHomePage> {
           child: ListView(
             shrinkWrap: true,
             children: [
-              Text("Device meta",
-                  style: Theme.of(context).textTheme.displaySmall),
+              Text(
+                "Device meta",
+                style: Theme.of(context).textTheme.displaySmall,
+              ),
               const Divider(),
               Text("Model: ${deviceMeta.model}"),
               Text("Version: ${deviceMeta.version}"),
