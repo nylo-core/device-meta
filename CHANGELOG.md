@@ -1,3 +1,9 @@
+## [3.0.7] - 2027-01-02
+
+### Changed
+
+* The example app now imports Material from `material_ui` (`^1.11.0`) instead of the deprecated `package:flutter/material.dart`, and requires Dart `^3.13.0` and Flutter `>=3.47.0`. The package itself has no code or SDK constraint changes.
+
 ## [3.0.6] - 2027-01-01
 
 ### Changed
